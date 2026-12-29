@@ -13,55 +13,80 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-[#080b14]/90 backdrop-blur-xl border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-sm">
 
-        <a href="#home" className="text-2xl font-bold text-white">
-          Rudransh<span className="text-cyan-400">.</span>
+      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+        {/* Logo */}
+        <a
+          href="#home"
+          onClick={() => setMenuOpen(false)}
+          className="text-2xl font-bold text-[#142D4E] tracking-tight"
+        >
+          Rudransh<span className="text-[#0D9488]">.</span>
         </a>
 
+        {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
+
           {links.map(([name, link]) => (
             <a
               key={name}
               href={link}
-              className="text-gray-400 hover:text-cyan-400 transition duration-300"
+              className="relative text-[#263445] font-medium hover:text-[#0D9488] transition-all duration-300"
             >
               {name}
             </a>
           ))}
+
         </div>
 
+        {/* Contact Button */}
         <a
           href="#contact"
-          className="hidden md:block px-5 py-2 rounded-full bg-cyan-400 text-black font-semibold hover:bg-cyan-300 transition"
+          className="hidden md:block px-6 py-3 rounded-full bg-[#0D9488] text-white font-semibold hover:bg-[#0F766E] hover:shadow-lg transition-all duration-300"
         >
-          Let's Talk
+          Let's Talk →
         </a>
 
+        {/* Mobile Menu Button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white text-2xl"
+          className="md:hidden text-[#142D4E] text-2xl p-2"
           aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? "✕" : "☰"}
         </button>
+
       </div>
 
+      {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="md:hidden flex flex-col gap-5 px-6 pb-6 bg-[#080b14]">
+        <div className="md:hidden flex flex-col gap-5 px-6 pb-6 pt-4 bg-white border-t border-[#E2E8F0] shadow-lg">
+
           {links.map(([name, link]) => (
             <a
               key={name}
               href={link}
               onClick={() => setMenuOpen(false)}
-              className="text-gray-300 hover:text-cyan-400"
+              className="text-[#263445] font-medium hover:text-[#0D9488] transition-colors duration-300"
             >
               {name}
             </a>
           ))}
+
+          <a
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+            className="bg-[#0D9488] hover:bg-[#0F766E] text-white text-center py-3 rounded-lg font-semibold transition-all"
+          >
+            Let's Talk →
+          </a>
+
         </div>
       )}
+
     </nav>
   );
 };
